@@ -66,12 +66,8 @@ export const AiIdentifyStudio = () => {
     if (file) {
       const url = URL.createObjectURL(file);
       setUploadedImageUrl(url);
-      // Pick matching preset or laptop default
-      triggerAiInference({
-        ...AI_PRESETS[0],
-        image: url,
-        detectedItem: 'Laptop (Uploaded Image)',
-      });
+      setCurrentScan({ image: url, isError: true, errorMessage: 'Choose a category for your photo. Prices are examples until a recycler confirms.' })
+      setScanStep(2)
     }
   };
 
@@ -109,6 +105,7 @@ export const AiIdentifyStudio = () => {
       image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&auto=format&fit=crop&q=80',
       description: 'Manually categorized e-waste item.'
     };
+    if (uploadedImageUrl) customPreset.image = uploadedImageUrl
     setCurrentScan(customPreset);
     setScanWeight(cat.defaultWeight);
     setIsManualOverride(false);

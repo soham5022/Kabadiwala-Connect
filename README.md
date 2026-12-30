@@ -1,3 +1,9 @@
+## Collection ledger · portfolio build
+
+Run `npm ci` and `npm run dev` with Node 24. Click **Price a batch** or open `/analysis/index.html`. Enter one line per item. Use the format item name, weight in kg, agreed rate in rupees per kg. The ledger groups your items and calculates payouts. Choose **Try an example** for a reproducible test input. The new tool works locally and exports measured results as JSON. The preloaded dashboard and scenario flows are illustrative.
+
+Example rates are fictional. The ledger uses only the weights and prices you enter. Export the calculation before closing. Run `node --test tests/measure.test.mjs` and `npm run build` to verify.
+
 # ♻️ Kabadiwala Connect
 ### Smart India Hackathon (SIH) Problem Statement 26229
 > **"From Scrap to Responsible Recycling."**
